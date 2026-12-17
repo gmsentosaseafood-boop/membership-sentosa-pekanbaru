@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syarat & Ketentuan Program Membership — Sentosa Seafood Pekanbaru</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel, Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- QRCode.js CDN for QR Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0b0b0e',
+            charcoal: '#121216',
+            cardbg: '#16161c',
+            gold: {
+              DEFAULT: '#d4af37',
+              light: '#f3e0a4',
+              soft: '#e5c66b',
+              muted: '#9e812b'
+            },
+            maroon: {
+              DEFAULT: '#72181c',
+              dark: '#4a0f12',
+              light: '#912227'
+            }
+          },
+          fontFamily: {
+            serif: ['Cinzel', 'Playfair Display', 'serif'],
+            display: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0b0b0e;
+      color: #f4f4f6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(114, 24, 28, 0.09), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(212, 175, 55, 0.06), transparent 40%);
+      background-attachment: fixed;
+    }
+
+    /* Hide scrollbar for sticky pill navigation */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subtle gold shimmer text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #f3e0a4 0%, #d4af37 48%, #b38b22 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Tier Card Luxury Styling */
+    .tier-1-bg {
+      background: linear-gradient(145deg, #72181c 0%, #400b0e 65%, #1c0708 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .tier-2-bg {
+      background: linear-gradient(145deg, #e7cc7e 0%, #c8a34b 55%, #8a6c23 100%);
+      border: 1px solid rgba(255, 244, 204, 0.6);
+    }
+    .tier-3-bg {
+      background: linear-gradient(145deg, #1e1e24 0%, #0d0d11 65%, #050507 100%);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 12px 35px -10px rgba(212, 175, 55, 0.18);
+    }
+
+    /* Smooth accordion */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease-out;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- Toast Notification Container (No alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Hero / Header -->
+  <header class="relative overflow-hidden border-b border-gold/20 bg-gradient-to-b from-charcoal/95 to-obsidian">
+    <!-- Decorative wave pattern overlay -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none"
+         style="background-image: radial-gradient(#d4af37 1px, transparent 1px); background-size: 28px 28px;">
+    </div>
+
+    <div class="relative max-w-5xl mx-auto px-5 pt-10 pb-8 text-center">
+      <!-- Brand Logo Mark -->
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-full border border-gold/40 bg-obsidian/80 shadow-lg mb-4">
+        <i data-lucide="crown" class="w-7 h-7 text-gold-light"></i>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-wide text-gold-gradient leading-tight">
+        Sentosa Seafood Pekanbaru
+      </h1>
+      <p class="mt-2 font-display italic text-base sm:text-lg text-neutral-300">
+        Syarat &amp; Ketentuan Program Membership
+      </p>
+
+      <!-- Version Badge -->
+      <div class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold-light text-xs font-medium tracking-wider uppercase">
+        <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+        <span id="ui-version">Versi Desember 2026</span>
+      </div>
+
+      <!-- Intro / Kata Pengantar -->
+      <p id="ui-intro" class="mt-6 max-w-2xl mx-auto text-sm sm:text-base text-neutral-300/90 leading-relaxed">
+        Selamat datang di Program Membership Sentosa Seafood Pekanbaru. Dengan memiliki dan menggunakan kartu member fisik Sentosa Seafood Pekanbaru (Personal maupun Korporat), Anda menyetujui seluruh syarat dan ketentuan yang berlaku di bawah ini.
+      </p>
+    </div>
+  </header>
+
+  <!-- Sticky Quick Navigation Pills -->
+  <nav class="sticky top-0 z-30 bg-obsidian/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <a href="#kategori-kartu" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardbg border border-gold/25 text-gold-light hover:bg-gold hover:text-obsidian transition">
+        1. Kategori Kartu
+      </a>
+      <a href="#ketentuan-diskon" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardbg border border-white/10 text-neutral-300 hover:border-gold/40 hover:text-gold-light transition">
+        2. Diskon
+      </a>
+      <a href="#poin-loyalti" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardbg border border-white/10 text-neutral-300 hover:border-gold/40 hover:text-gold-light transition">
+        3. Poin Loyalti
+      </a>
+      <a href="#hadiah-ultah" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardbg border border-white/10 text-neutral-300 hover:border-gold/40 hover:text-gold-light transition">
+        4. Ulang Tahun
+      </a>
+      <a href="#pengecualian" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardbg border border-white/10 text-neutral-300 hover:border-gold/40 hover:text-gold-light transition">
+        5. Pengecualian
+      </a>
+      <a href="#ketentuan-umum" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-cardbg border border-white/10 text-neutral-300 hover:border-gold/40 hover:text-gold-light transition">
+        6. Umum &amp; Kontak
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-5 py-10 space-y-14">
+
+    <!-- Bagian 1: Kategori Kartu & Ringkasan Keistimewaan -->
+    <section id="kategori-kartu" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Bagian 01</span>
+          <h2 class="font-serif text-2xl sm:text-3xl text-white mt-1">Kategori Kartu &amp; Keistimewaan</h2>
+        </div>
+
+        <!-- Toggle Personal / Korporat -->
+        <div class="inline-flex p-1 rounded-full bg-cardbg border border-white/10 self-start sm:self-auto">
+          <button id="btn-toggle-personal" onclick="setCardMode('personal')"
+                  class="px-4 py-1.5 rounded-full text-xs font-semibold transition bg-gold text-obsidian">
+            Personal
+          </button>
+          <button id="btn-toggle-korporat" onclick="setCardMode('korporat')"
+                  class="px-4 py-1.5 rounded-full text-xs font-semibold transition text-neutral-300 hover:text-white">
+            Korporat
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="tier-cards-container" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Bagian 2: Ketentuan Diskon -->
+    <section id="ketentuan-diskon" class="scroll-mt-20">
+      <div class="mb-5">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Bagian 02</span>
+        <h2 class="font-serif text-2xl sm:text-3xl text-white mt-1">Ketentuan Diskon</h2>
+      </div>
+
+      <div class="space-y-3" id="discount-accordion">
+        <!-- Item 1 -->
+        <div class="accordion-item open rounded-2xl bg-cardbg border border-white/10 hover:border-gold/30 transition">
+          <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-gold/10 flex items-center justify-center shrink-0">
+                <i data-lucide="credit-card" class="w-4 h-4 text-gold-light"></i>
+              </div>
+              <span class="font-semibold text-sm sm:text-base text-white">Wajib Sebelum Transaksi</span>
+            </div>
+            <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-neutral-400 transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner px-4 sm:px-5 pb-5 pt-0 pl-16 sm:pl-[4.25rem] text-sm text-neutral-300 leading-relaxed">
+              Kartu member fisik wajib ditunjukkan kepada kasir sebelum transaksi diproses/dicetak. Klaim diskon tidak dapat dilakukan setelah pembayaran selesai.
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="accordion-item rounded-2xl bg-cardbg border border-white/10 hover:border-gold/30 transition">
+          <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-gold/10 flex items-center justify-center shrink-0">
+                <i data-lucide="calendar-days" class="w-4 h-4 text-gold-light"></i>
+              </div>
+              <span class="font-semibold text-sm sm:text-base text-white">Diskon Reguler (Setiap Hari)</span>
+            </div>
+            <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-neutral-400 transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner px-4 sm:px-5 pb-5 pt-0 pl-16 sm:pl-[4.25rem] text-sm text-neutral-300 leading-relaxed">
+              Berlaku setiap hari di luar jam makan siang hari kerja, termasuk hari Sabtu dan Minggu (kecuali hari libur nasional dan <em>blackout dates</em>).
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="accordion-item rounded-2xl bg-cardbg border border-white/10 hover:border-gold/30 transition">
+          <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-gold/10 flex items-center justify-center shrink-0">
+                <i data-lucide="sun" class="w-4 h-4 text-gold-light"></i>
+              </div>
+              <span class="font-semibold text-sm sm:text-base text-white">Diskon Makan Siang (Lunch)</span>
+            </div>
+            <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-neutral-400 transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner px-4 sm:px-5 pb-5 pt-0 pl-16 sm:pl-[4.25rem] text-sm text-neutral-300 leading-relaxed">
+              Diskon lebih besar berlaku setiap Senin–Jumat pukul 11.00–16.00 WIB (berdasarkan waktu pembukaan tagihan / <em>open bill</em>). Tidak berlaku pada akhir pekan (Sabtu–Minggu) maupun hari libur nasional.
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="accordion-item rounded-2xl bg-cardbg border border-white/10 hover:border-gold/30 transition">
+          <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-gold/10 flex items-center justify-center shrink-0">
+                <i data-lucide="layers" class="w-4 h-4 text-gold-light"></i>
+              </div>
+              <span class="font-semibold text-sm sm:text-base text-white">Penggabungan Promo</span>
+            </div>
+            <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-neutral-400 transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner px-4 sm:px-5 pb-5 pt-0 pl-16 sm:pl-[4.25rem] text-sm text-neutral-300 leading-relaxed">
+              Diskon hanya berlaku untuk makan di tempat (<em>dine-in</em>) dan tidak dapat digabungkan dengan promo, diskon lainnya, atau menu paket.
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="accordion-item rounded-2xl bg-cardbg border border-white/10 hover:border-gold/30 transition">
+          <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-gold/10 flex items-center justify-center shrink-0">
+                <i data-lucide="receipt" class="w-4 h-4 text-gold-light"></i>
+              </div>
+              <span class="font-semibold text-sm sm:text-base text-white">Batas Kartu &amp; Split Bill</span>
+            </div>
+            <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-neutral-400 transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner px-4 sm:px-5 pb-5 pt-0 pl-16 sm:pl-[4.25rem] text-sm text-neutral-300 leading-relaxed">
+              Maksimal 1 (satu) kartu member per meja/transaksi. Pemisahan tagihan (<em>split bill</em>) untuk tujuan penggunaan lebih dari satu kartu tidak diperkenankan.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 3: Ketentuan Poin Loyalti & Penukaran + Kalkulator Mini -->
+    <section id="poin-loyalti" class="scroll-mt-20">
+      <div class="mb-5">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Bagian 03</span>
+        <h2 class="font-serif text-2xl sm:text-3xl text-white mt-1">Poin Loyalti &amp; Penukaran</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Ketentuan Poin -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="p-4 sm:p-5 rounded-2xl bg-cardbg border border-white/10">
+            <h3 class="font-semibold text-gold-light text-sm mb-1.5 flex items-center gap-2">
+              <i data-lucide="calculator" class="w-4 h-4"></i> Perhitungan Poin
+            </h3>
+            <p class="text-sm text-neutral-300 leading-relaxed">
+              Poin dihitung dari nilai transaksi nett setelah diskon, sebelum pajak dan biaya layanan (PB1), dengan perolehan <strong>1 / 1,5 / 2 poin</strong> untuk setiap kelipatan <strong>Rp10.000</strong> sesuai tier.
+            </p>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-cardbg border border-white/10">
+            <h3 class="font-semibold text-gold-light text-sm mb-1.5 flex items-center gap-2">
+              <i data-lucide="coins" class="w-4 h-4"></i> Nilai &amp; Bentuk Tukar
+            </h3>
+            <p class="text-sm text-neutral-300 leading-relaxed">
+              Nilai tukar poin adalah <strong>1 poin = Rp200</strong> dan hanya dapat digunakan untuk penukaran menu di Sentosa Seafood Pekanbaru (tidak dapat diuangkan).
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-cardbg border border-white/10">
+              <h3 class="font-semibold text-gold-light text-sm mb-1">Jadwal Penukaran</h3>
+              <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                Berlaku setiap <strong>Senin–Kamis</strong> (tidak berlaku Jumat, Sabtu, Minggu, tanggal merah &amp; <em>blackout dates</em>).
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-cardbg border border-white/10">
+              <h3 class="font-semibold text-gold-light text-sm mb-1">Minimum Penukaran</h3>
+              <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                Minimum <strong>50 poin</strong> (setara Rp10.000) dan tidak berlaku untuk menu dalam daftar pengecualian.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-maroon/20 border border-maroon-light/40">
+            <h3 class="font-semibold text-amber-200 text-sm mb-1 flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4"></i> Masa Berlaku Poin
+            </h3>
+            <p class="text-xs sm:text-sm text-neutral-200/90 leading-relaxed">
+              Poin yang tidak ditukarkan memiliki masa berlaku selama <strong>12 bulan</strong> sejak tanggal perolehan atau sesuai periode tahunan yang ditetapkan manajemen (hangus otomatis setiap <strong>31 Desember</strong>).
+            </p>
+          </div>
+        </div>
+
+        <!-- Kalkulator Mini Interaktif -->
+        <div class="lg:col-span-5">
+          <div class="h-full rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-[#1b1914] to-cardbg border border-gold/40 shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-lg text-gold-light">Simulasi Poin Anda</h3>
+                <i data-lucide="sparkles" class="w-5 h-5 text-gold"></i>
+              </div>
+
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-xs text-neutral-400 mb-1.5">Pilih Tier Kartu</label>
+                  <select id="calc-tier" onchange="calculatePoints()"
+                          class="w-full rounded-xl bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                    <option value="0">Tier 1 — Sahabat / Executive</option>
+                    <option value="1">Tier 2 — Gold / Elite</option>
+                    <option value="2" selected>Tier 3 — Platinum / Prestige</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs text-neutral-400 mb-1.5">Estimasi Transaksi Nett (Setelah Diskon, sblm PB1)</label>
+                  <div class="relative">
+                    <span class="absolute left-3.5 top-2.5 text-sm text-neutral-500">Rp</span>
+                    <input id="calc-amount" type="number" min="0" step="10000" value="500000" oninput="calculatePoints()"
+                           class="w-full rounded-xl bg-obsidian border border-white/15 pl-10 pr-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-white/10">
+              <div class="grid grid-cols-2 gap-3 text-center">
+                <div class="rounded-xl bg-obsidian/70 p-3 border border-gold/20">
+                  <div class="text-[11px] uppercase tracking-wider text-neutral-400">Estimasi Poin</div>
+                  <div id="calc-result-points" class="font-serif text-2xl text-gold-light font-bold mt-1">100</div>
+                  <div class="text-[10px] text-neutral-500">poin</div>
+                </div>
+                <div class="rounded-xl bg-obsidian/70 p-3 border border-gold/20">
+                  <div class="text-[11px] uppercase tracking-wider text-neutral-400">Setara Nilai</div>
+                  <div id="calc-result-value" class="font-serif text-xl sm:text-2xl text-emerald-400 font-bold mt-1">Rp20.000</div>
+                  <div class="text-[10px] text-neutral-500">1 poin = Rp200</div>
+                </div>
+              </div>
+              <p id="calc-status-note" class="mt-3 text-[11px] text-center text-neutral-400">
+                Sudah memenuhi minimum penukaran (50 poin).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 4: Ketentuan Hadiah Ulang Tahun -->
+    <section id="hadiah-ultah" class="scroll-mt-20">
+      <div class="mb-5">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Bagian 04</span>
+        <h2 class="font-serif text-2xl sm:text-3xl text-white mt-1">Ketentuan Hadiah Ulang Tahun</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl bg-cardbg border border-white/10 hover:border-gold/30 transition">
+          <div class="w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center mb-3">
+            <i data-lucide="cake" class="w-5 h-5 text-gold-light"></i>
+          </div>
+          <h3 class="font-semibold text-white mb-1.5">Periode Klaim</h3>
+          <p class="text-sm text-neutral-300 leading-relaxed">
+            Berlaku <strong>1 (satu) kali per tahun</strong> pada rentang <strong>H-7 hingga H+7</strong> dari tanggal lahir yang tertera pada KTP/SIM asli pemilik kartu.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-cardbg border border-white/10 hover:border-gold/30 transition">
+          <div class="w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center mb-3">
+            <i data-lucide="shield-check" class="w-5 h-5 text-gold-light"></i>
+          </div>
+          <h3 class="font-semibold text-white mb-1.5">Syarat Verifikasi</h3>
+          <p class="text-sm text-neutral-300 leading-relaxed">
+            Wajib melakukan santap di tempat (<em>dine-in</em>) dengan menunjukkan kartu member fisik beserta identitas resmi asli (<strong>KTP/SIM</strong>).
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-cardbg border border-white/10 hover:border-gold/30 transition">
+          <div class="w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center mb-3">
+            <i data-lucide="briefcase" class="w-5 h-5 text-gold-light"></i>
+          </div>
+          <h3 class="font-semibold text-white mb-1.5">Khusus Member Korporat</h3>
+          <p class="text-sm text-neutral-300 leading-relaxed">
+            Untuk Kartu Korporat (Executive, Elite, Prestige), fasilitas ulang tahun berlaku bagi nama <strong>pimpinan atau PIC perusahaan</strong> yang terdaftar pada sistem Sentosa Seafood Pekanbaru.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-cardbg border border-white/10 hover:border-gold/30 transition">
+          <div class="w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center mb-3">
+            <i data-lucide="info" class="w-5 h-5 text-gold-light"></i>
+          </div>
+          <h3 class="font-semibold text-white mb-1.5">Ketentuan Lain</h3>
+          <p class="text-sm text-neutral-300 leading-relaxed">
+            Hadiah ulang tahun tidak dapat diuangkan, dipindahtangankan, atau digabung dengan promo paket lainnya.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 5: Pengecualian & Tanggal Tidak Berlaku (Blackout Dates) -->
+    <section id="pengecualian" class="scroll-mt-20">
+      <div class="mb-5">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Bagian 05</span>
+        <h2 class="font-serif text-2xl sm:text-3xl text-white mt-1">Pengecualian &amp; Blackout Dates</h2>
+      </div>
+
+      <div class="space-y-5">
+        <!-- 14 Menu Pengecualian -->
+        <div class="rounded-2xl bg-cardbg border border-white/10 p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <h3 class="font-serif text-lg text-gold-light flex items-center gap-2">
+              <i data-lucide="utensils-crossed" class="w-5 h-5 text-gold"></i>
+              14 Menu Pengecualian (Food Cost &gt; 45%)
+            </h3>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-white/5 text-neutral-400 self-start">Diperbarui Berkala</span>
+          </div>
+          <p class="text-xs sm:text-sm text-neutral-300 mb-4 leading-relaxed">
+            Diskon member dan penukaran poin tidak berlaku untuk 14 (empat belas) menu pilihan dengan rasio <em>food cost</em> di atas 45%. Daftar menu diperbarui secara berkala sesuai harga bahan baku pasar.
+          </p>
+
+          <div id="excluded-menus-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Transaksi Terkecuali & Blackout Dates -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-cardbg border border-white/10">
+            <h3 class="font-semibold text-white mb-2 flex items-center gap-2">
+              <i data-lucide="ban" class="w-4 h-4 text-rose-400"></i> Jenis Transaksi Terkecuali
+            </h3>
+            <p class="text-sm text-neutral-300 leading-relaxed">
+              Tidak berlaku untuk seluruh <strong>menu Paket</strong>, <strong>Promo khusus</strong>, dan pemesanan melalui layanan pesan-antar daring/ojol (<strong>GrabFood, GoFood, ShopeeFood</strong>).
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-maroon/15 border border-maroon-light/40">
+            <h3 class="font-semibold text-amber-200 mb-2 flex items-center gap-2">
+              <i data-lucide="calendar-x" class="w-4 h-4 text-amber-300"></i> Blackout Dates
+            </h3>
+            <p id="ui-blackout-dates" class="text-sm text-neutral-200/90 leading-relaxed">
+              Seluruh diskon makan siang, diskon member, maupun penukaran poin tidak berlaku pada tanggal 24–25 Desember, 31 Desember–1 Januari, minggu perayaan Imlek (7 hari), serta hari libur nasional/hari besar lainnya (high season).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 6: Ketentuan Umum & Layanan Member -->
+    <section id="ketentuan-umum" class="scroll-mt-20">
+      <div class="mb-5">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Bagian 06</span>
+        <h2 class="font-serif text-2xl sm:text-3xl text-white mt-1">Ketentuan Umum &amp; Layanan Member</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl bg-cardbg border border-white/10">
+          <h3 class="font-semibold text-gold-light mb-2 flex items-center gap-2">
+            <i data-lucide="life-buoy" class="w-4 h-4"></i> Kepemilikan &amp; Kartu Hilang
+          </h3>
+          <p class="text-sm text-neutral-300 leading-relaxed">
+            Kartu ini adalah milik Sentosa Seafood Pekanbaru. Kehilangan atau kerusakan kartu harap segera dilaporkan melalui WhatsApp resmi agar saldo poin dapat dibantu diamankan dan dialihkan sesuai prosedur.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-cardbg border border-white/10">
+          <h3 class="font-semibold text-gold-light mb-2 flex items-center gap-2">
+            <i data-lucide="file-pen-line" class="w-4 h-4"></i> Perubahan Ketentuan
+          </h3>
+          <p class="text-sm text-neutral-300 leading-relaxed">
+            Manajemen Sentosa Seafood Pekanbaru berhak mengubah, menyesuaikan, atau menghentikan ketentuan program membership sewaktu-waktu tanpa pemberitahuan sebelumnya demi peningkatan kualitas layanan.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Kontak -->
+  <footer class="mt-12 border-t border-gold/20 bg-charcoal/90">
+    <div class="max-w-5xl mx-auto px-5 py-10 text-center">
+      <h2 class="font-serif text-xl sm:text-2xl text-gold-gradient font-bold">Sentosa Seafood Pekanbaru</h2>
+      <p class="mt-2 text-sm text-neutral-300 flex items-center justify-center gap-1.5">
+        <i data-lucide="map-pin" class="w-4 h-4 text-gold shrink-0"></i>
+        Jl. Soekarno Hatta No. 168, Pekanbaru
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <a href="https://wa.me/6281274233466" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-lg transition">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          WhatsApp: 0812-7423-3466
+        </a>
+        <a href="https://instagram.com/sentosaseafood.pku" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:opacity-90 text-white text-sm font-semibold shadow-lg transition">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+          @sentosaseafood.pku
+        </a>
+      </div>
+
+      <!-- Subtle Management Mode Trigger -->
+      <div class="mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
+        <span>© 2026 Sentosa Seafood Pekanbaru. Hak cipta dilindungi.</span>
+        <button onclick="openPinModal()"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-gold/15 hover:text-gold-light border border-white/10 transition">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          Mode Manajemen
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal PIN Login -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-cardbg border border-gold/40 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-lg text-gold-light flex items-center gap-2">
+          <i data-lucide="shield" class="w-5 h-5 text-gold"></i> Akses Manajemen
+        </h3>
+        <button onclick="closePinModal()" class="text-neutral-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-neutral-400 mb-4">Masukkan PIN manajemen untuk mengubah konten S&amp;K atau membuat QR Code. (Default: <code class="text-gold-light">1680</code>)</p>
+      <input id="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="Masukkan PIN..."
+             onkeydown="if(event.key==='Enter') verifyPin()"
+             class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-3 text-center tracking-[0.4em] text-lg text-white focus:outline-none focus:border-gold mb-4" />
+      <div id="pin-error" class="hidden text-xs text-rose-400 text-center mb-3">PIN salah. Silakan coba lagi.</div>
+      <button onclick="verifyPin()" class="w-full py-2.5 rounded-xl bg-gold hover:bg-gold-soft text-obsidian font-semibold text-sm transition">
+        Masuk ke Editor
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal Mode Manajemen (Editor & QR Generator) -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-6">
+    <div class="w-full max-w-3xl max-h-[92vh] rounded-2xl bg-charcoal border border-gold/40 shadow-2xl flex flex-col overflow-hidden">
+      <!-- Header -->
+      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-obsidian/70">
+        <div>
+          <h3 class="font-serif text-lg text-gold-light">Mode Manajemen</h3>
+          <p class="text-[11px] text-neutral-400">Ubah konten S&amp;K, ekspor HTML terbaru, atau buat QR Code kartu.</p>
+        </div>
+        <button onclick="closeAdminModal()" class="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex border-b border-white/10 px-5 bg-obsidian/40 overflow-x-auto no-scrollbar">
+        <button id="tab-btn-content" onclick="switchAdminTab('content')" class="px-4 py-3 text-xs font-semibold border-b-2 border-gold text-gold-light shrink-0">
+          Edit Konten &amp; Tier
+        </button>
+        <button id="tab-btn-menus" onclick="switchAdminTab('menus')" class="px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-neutral-400 hover:text-white shrink-0">
+          14 Menu Pengecualian
+        </button>
+        <button id="tab-btn-qr" onclick="switchAdminTab('qr')" class="px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-neutral-400 hover:text-white shrink-0">
+          Generator QR Code
+        </button>
+        <button id="tab-btn-export" onclick="switchAdminTab('export')" class="px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-neutral-400 hover:text-white shrink-0">
+          Ekspor / Impor
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-5">
+        <!-- Tab 1: Content & Tiers -->
+        <div id="admin-tab-content" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-neutral-400 mb-1">Versi Dokumen</label>
+              <input id="edit-version" type="text" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-sm text-white focus:border-gold focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-neutral-400 mb-1">Ganti PIN Manajemen (opsional)</label>
+              <input id="edit-pin" type="text" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-sm text-white focus:border-gold focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-neutral-400 mb-1">Teks Blackout Dates</label>
+            <textarea id="edit-blackout" rows="3" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-sm text-white focus:border-gold focus:outline-none"></textarea>
+          </div>
+
+          <div class="space-y-3" id="edit-tiers-container">
+            <!-- Tier editors rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Tab 2: 14 Menu Pengecualian -->
+        <div id="admin-tab-menus" class="hidden space-y-3">
+          <p class="text-xs text-neutral-400">Masukkan 14 nama menu dengan rasio <em>food cost</em> &gt; 45% sesuai data POS terbaru.</p>
+          <div id="edit-menus-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Menu inputs rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Tab 3: QR Code Generator -->
+        <div id="admin-tab-qr" class="hidden space-y-4 text-center">
+          <p class="text-xs text-neutral-300 max-w-md mx-auto">
+            Masukkan alamat URL publik landing page ini (misal dari GitHub Pages, Netlify, atau Cloudflare Pages), lalu buat &amp; unduh gambar QR Code untuk dicetak pada kartu member.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2 max-w-lg mx-auto">
+            <input id="qr-url-input" type="url" placeholder="https://sentosa-member.netlify.app"
+                   class="flex-1 rounded-xl bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-white focus:border-gold focus:outline-none" />
+            <button onclick="generateQRCode()" class="px-5 py-2.5 rounded-xl bg-gold hover:bg-gold-soft text-obsidian font-semibold text-sm transition shrink-0">
+              Buat QR Code
+            </button>
+          </div>
+
+          <div class="flex flex-col items-center justify-center pt-4">
+            <div id="qrcode-box" class="p-4 bg-white rounded-2xl shadow-lg inline-block"></div>
+            <button id="btn-download-qr" onclick="downloadQRCode()" class="hidden mt-4 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
+              <i data-lucide="download" class="w-4 h-4"></i> Unduh Gambar QR (PNG)
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 4: Export / Import / Copy HTML -->
+        <div id="admin-tab-export" class="hidden space-y-4">
+          <div class="p-4 rounded-xl bg-obsidian/70 border border-gold/25">
+            <h4 class="font-semibold text-gold-light text-sm mb-1">Salin File HTML Terbaru</h4>
+            <p class="text-xs text-neutral-400 mb-3">Salin kode HTML lengkap dengan perubahan terbaru untuk diunggah ulang ke hosting gratis (GitHub Pages / Netlify / Cloudflare Pages) agar permanen bagi semua pengunjung.</p>
+            <button onclick="copyLatestHTML()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gold text-obsidian text-xs font-semibold hover:bg-gold-soft transition">
+              <i data-lucide="copy" class="w-4 h-4"></i> Salin File HTML Terbaru
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-xl bg-obsidian/70 border border-white/10">
+              <h4 class="font-semibold text-white text-sm mb-1">Ekspor Data JSON</h4>
+              <p class="text-xs text-neutral-400 mb-3">Simpan cadangan konfigurasi saat ini ke file JSON.</p>
+              <button onclick="exportJSON()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition">
+                <i data-lucide="download" class="w-4 h-4"></i> Ekspor JSON
+              </button>
+            </div>
+
+            <div class="p-4 rounded-xl bg-obsidian/70 border border-white/10">
+              <h4 class="font-semibold text-white text-sm mb-1">Impor Data JSON</h4>
+              <p class="text-xs text-neutral-400 mb-3">Pulihkan konfigurasi dari file JSON cadangan.</p>
+              <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition cursor-pointer">
+                <i data-lucide="upload" class="w-4 h-4"></i> Pilih File JSON
+                <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-maroon/20 border border-maroon-light/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div>
+              <h4 class="font-semibold text-amber-200 text-sm">Reset ke Default</h4>
+              <p class="text-xs text-neutral-300">Kembalikan seluruh data ke draf awal Desember 2026.</p>
+            </div>
+            <button onclick="resetToDefault()" class="px-4 py-2 rounded-xl bg-maroon hover:bg-maroon-light text-white text-xs font-semibold transition shrink-0">
+              Reset Default
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="flex items-center justify-end gap-3 px-5 py-3.5 border-t border-white/10 bg-obsidian/70">
+        <button onclick="closeAdminModal()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 text-xs font-semibold transition">
+          Tutup
+        </button>
+        <button onclick="saveAdminChanges()" class="px-5 py-2 rounded-xl bg-gold hover:bg-gold-soft text-obsidian text-xs font-semibold transition">
+          Simpan Perubahan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    const STORAGE_KEY = 'sentosa_membership_data_v1';
+
+    // Default data from PDF S&K MEMBERSHIP.pdf
+    const DEFAULT_DATA = {
+      pin: '1680',
+      version: 'Versi Desember 2026',
+      blackoutDates: 'Seluruh diskon makan siang, diskon member, maupun penukaran poin tidak berlaku pada tanggal 24–25 Desember, 31 Desember–1 Januari, minggu perayaan Imlek (7 hari), serta hari libur nasional/hari besar lainnya (high season).',
+      tiers: [
+        {
+          id: 1,
+          label: 'TIER 1',
+          personalName: 'Sahabat Sentosa',
+          corporateName: 'Corporate Executive',
+          dailyDiscount: '3%',
+          lunchDiscount: '8%',
+          pointRate: 1,
+          pointText: '1 poin / Rp10.000 nett',
+          birthdayGift: 'Menu gratis s/d Rp75.000'
+        },
+        {
+          id: 2,
+          label: 'TIER 2',
+          personalName: 'Gold Sentosa',
+          corporateName: 'Corporate Elite',
+          dailyDiscount: '7%',
+          lunchDiscount: '12%',
+          pointRate: 1.5,
+          pointText: '1,5 poin / Rp10.000 nett',
+          birthdayGift: 'Mie Ultah gratis'
+        },
+        {
+          id: 3,
+          label: 'TIER 3',
+          personalName: 'Platinum Sentosa',
+          corporateName: 'Corporate Prestige',
+          dailyDiscount: '10%',
+          lunchDiscount: '15%',
+          pointRate: 2,
+          pointText: '2 poin / Rp10.000 nett',
+          birthdayGift: 'Menu andalan s/d Rp250.000'
+        }
+      ],
+      excludedMenus: Array.from({ length: 14 }, (_, i) => `Menu ${i + 1} - isi dari grup POS`)
+    };
+
+    let appData = loadAppData();
+    let currentCardMode = 'personal';
+    let qrInstance = null;
+
+    function loadAppData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return { ...DEFAULT_DATA, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Gagal membaca localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'error' ? 'bg-maroon border-rose-400/50 text-white' : 'bg-cardbg border-gold/50 text-gold-light';
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 ${bg}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function renderApp() {
+      document.getElementById('ui-version').textContent = appData.version;
+      document.getElementById('ui-blackout-dates').textContent = appData.blackoutDates;
+      renderTierCards();
+      renderExcludedMenus();
+      calculatePoints();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setCardMode(mode) {
+      currentCardMode = mode;
+      const btnP = document.getElementById('btn-toggle-personal');
+      const btnK = document.getElementById('btn-toggle-korporat');
+      if (mode === 'personal') {
+        btnP.className = 'px-4 py-1.5 rounded-full text-xs font-semibold transition bg-gold text-obsidian';
+        btnK.className = 'px-4 py-1.5 rounded-full text-xs font-semibold transition text-neutral-300 hover:text-white';
+      } else {
+        btnK.className = 'px-4 py-1.5 rounded-full text-xs font-semibold transition bg-gold text-obsidian';
+        btnP.className = 'px-4 py-1.5 rounded-full text-xs font-semibold transition text-neutral-300 hover:text-white';
+      }
+      renderTierCards();
+    }
+
+    function renderTierCards() {
+      const container = document.getElementById('tier-cards-container');
+      container.innerHTML = appData.tiers.map((tier, idx) => {
+        const bgClass = idx === 0 ? 'tier-1-bg' : idx === 1 ? 'tier-2-bg text-obsidian' : 'tier-3-bg';
+        const isLightGold = idx === 1;
+        const name = currentCardMode === 'personal' ? tier.personalName : tier.corporateName;
+        const subName = currentCardMode === 'personal' ? `Korporat: ${tier.corporateName}` : `Personal: ${tier.personalName}`;
+
+        const textMuted = isLightGold ? 'text-neutral-900/75' : 'text-neutral-300/80';
+        const divider = isLightGold ? 'border-obsidian/15' : 'border-white/10';
+        const badgeBg = isLightGold ? 'bg-obsidian/15 text-obsidian' : 'bg-gold/15 text-gold-light';
+        const valColor = isLightGold ? 'text-obsidian' : 'text-gold-light';
+
+        return `
+          <div class="${bgClass} rounded-3xl p-5 sm:p-6 transition-transform duration-300 hover:-translate-y-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase ${badgeBg}">${tier.label}</span>
+                <i data-lucide="${idx === 2 ? 'crown' : idx === 1 ? 'award' : 'star'}" class="w-5 h-5 ${valColor}"></i>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold leading-snug ${isLightGold ? 'text-obsidian' : 'text-white'}">${name}</h3>
+              <p class="text-[11px] mt-0.5 ${textMuted}">${subName}</p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t ${divider} space-y-3 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs ${textMuted}">Diskon Setiap Hari</span>
+                <span class="font-serif text-xl font-bold ${valColor}">${tier.dailyDiscount}</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs ${textMuted}">Diskon Makan Siang<br/><span class="text-[10px]">(Sen–Jum, 11.00–16.00)</span></span>
+                <span class="font-serif text-xl font-bold ${valColor}">${tier.lunchDiscount}</span>
+              </div>
+              <div class="pt-2 border-t ${divider}">
+                <div class="text-[11px] ${textMuted}">Poin Loyalti</div>
+                <div class="font-semibold text-xs sm:text-sm ${isLightGold ? 'text-obsidian' : 'text-white'}">${tier.pointText}</div>
+              </div>
+              <div>
+                <div class="text-[11px] ${textMuted}">Hadiah Ulang Tahun</div>
+                <div class="font-semibold text-xs sm:text-sm ${isLightGold ? 'text-obsidian' : 'text-white'}">${tier.birthdayGift}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderExcludedMenus() {
+      const grid = document.getElementById('excluded-menus-grid');
+      grid.innerHTML = appData.excludedMenus.map((menu, i) => `
+        <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-obsidian/60 border border-white/5 text-xs sm:text-sm">
+          <span class="w-6 h-6 rounded-lg bg-gold/15 text-gold-light font-semibold text-[11px] flex items-center justify-center shrink-0">${i + 1}</span>
+          <span class="text-neutral-200 truncate">${menu}</span>
+        </div>
+      `).join('');
+    }
+
+    function toggleAccordion(btn) {
+      const item = btn.closest('.accordion-item');
+      item.classList.toggle('open');
+    }
+
+    function calculatePoints() {
+      const tierIdx = parseInt(document.getElementById('calc-tier').value, 10) || 0;
+      const amount = Math.max(0, parseInt(document.getElementById('calc-amount').value, 10) || 0);
+      const rate = parseFloat(appData.tiers[tierIdx]?.pointRate || 1);
+      const multiples = Math.floor(amount / 10000);
+      const points = multiples * rate;
+      const value = Math.round(points * 200);
+
+      document.getElementById('calc-result-points').textContent = points.toLocaleString('id-ID');
+      document.getElementById('calc-result-value').textContent = 'Rp' + value.toLocaleString('id-ID');
+      const note = document.getElementById('calc-status-note');
+      if (points >= 50) {
+        note.textContent = 'Sudah memenuhi minimum penukaran (50 poin).';
+        note.className = 'mt-3 text-[11px] text-center text-emerald-400';
+      } else {
+        note.textContent = `Kurang ${(50 - points).toLocaleString('id-ID')} poin lagi untuk minimum penukaran (50 poin).`;
+        note.className = 'mt-3 text-[11px] text-center text-neutral-400';
+      }
+    }
+
+    /* ---------------- Mode Manajemen ---------------- */
+    function openPinModal() {
+      document.getElementById('pin-input').value = '';
+      document.getElementById('pin-error').classList.add('hidden');
+      const modal = document.getElementById('pin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('pin-input').focus(), 100);
+    }
+
+    function closePinModal() {
+      const modal = document.getElementById('pin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function verifyPin() {
+      const entered = document.getElementById('pin-input').value.trim();
+      if (entered === String(appData.pin)) {
+        closePinModal();
+        openAdminModal();
+      } else {
+        document.getElementById('pin-error').classList.remove('hidden');
+      }
+    }
+
+    function openAdminModal() {
+      document.getElementById('edit-version').value = appData.version;
+      document.getElementById('edit-pin').value = appData.pin;
+      document.getElementById('edit-blackout').value = appData.blackoutDates;
+
+      // Render tier inputs
+      const tiersBox = document.getElementById('edit-tiers-container');
+      tiersBox.innerHTML = appData.tiers.map((t, i) => `
+        <div class="p-4 rounded-xl bg-obsidian/60 border border-white/10 space-y-2.5">
+          <div class="text-xs font-bold text-gold-light">${t.label} — ${t.personalName} / ${t.corporateName}</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div>
+              <label class="block text-[10px] text-neutral-400 mb-0.5">Diskon Reguler</label>
+              <input id="edit-t${i}-daily" value="${t.dailyDiscount}" class="w-full rounded-lg bg-cardbg border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-neutral-400 mb-0.5">Diskon Lunch</label>
+              <input id="edit-t${i}-lunch" value="${t.lunchDiscount}" class="w-full rounded-lg bg-cardbg border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-neutral-400 mb-0.5">Poin / Rp10rb</label>
+              <input id="edit-t${i}-rate" type="number" step="0.5" value="${t.pointRate}" class="w-full rounded-lg bg-cardbg border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-neutral-400 mb-0.5">Teks Poin</label>
+              <input id="edit-t${i}-ptext" value="${t.pointText}" class="w-full rounded-lg bg-cardbg border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] text-neutral-400 mb-0.5">Hadiah Ulang Tahun</label>
+            <input id="edit-t${i}-bday" value="${t.birthdayGift}" class="w-full rounded-lg bg-cardbg border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+          </div>
+        </div>
+      `).join('');
+
+      // Render 14 menus inputs
+      const menusBox = document.getElementById('edit-menus-container');
+      menusBox.innerHTML = appData.excludedMenus.map((m, i) => `
+        <div class="flex items-center gap-2">
+          <span class="w-6 text-xs text-gold-light font-semibold text-right">${i + 1}.</span>
+          <input id="edit-menu-${i}" value="${m}" class="flex-1 rounded-lg bg-obsidian border border-white/15 px-3 py-1.5 text-xs text-white focus:border-gold focus:outline-none" />
+        </div>
+      `).join('');
+
+      // Default QR URL
+      const qrInput = document.getElementById('qr-url-input');
+      if (!qrInput.value) qrInput.value = window.location.href;
+
+      const modal = document.getElementById('admin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      switchAdminTab('content');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAdminTab(tabName) {
+      ['content', 'menus', 'qr', 'export'].forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tabName);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          btn.className = 'px-4 py-3 text-xs font-semibold border-b-2 border-gold text-gold-light shrink-0';
+        } else {
+          btn.className = 'px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-neutral-400 hover:text-white shrink-0';
+        }
+      });
+    }
+
+    function saveAdminChanges() {
+      appData.version = document.getElementById('edit-version').value.trim() || appData.version;
+      const newPin = document.getElementById('edit-pin').value.trim();
+      if (newPin) appData.pin = newPin;
+      appData.blackoutDates = document.getElementById('edit-blackout').value.trim() || appData.blackoutDates;
+
+      appData.tiers = appData.tiers.map((t, i) => ({
+        ...t,
+        dailyDiscount: document.getElementById(`edit-t${i}-daily`).value.trim() || t.dailyDiscount,
+        lunchDiscount: document.getElementById(`edit-t${i}-lunch`).value.trim() || t.lunchDiscount,
+        pointRate: parseFloat(document.getElementById(`edit-t${i}-rate`).value) || t.pointRate,
+        pointText: document.getElementById(`edit-t${i}-ptext`).value.trim() || t.pointText,
+        birthdayGift: document.getElementById(`edit-t${i}-bday`).value.trim() || t.birthdayGift
+      }));
+
+      appData.excludedMenus = appData.excludedMenus.map((_, i) =>
+        document.getElementById(`edit-menu-${i}`).value.trim() || `Menu ${i + 1}`
+      );
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      renderApp();
+      closeAdminModal();
+      showToast('Perubahan berhasil disimpan & diterapkan!');
+    }
+
+    /* ---------------- QR Code Generator ---------------- */
+    function generateQRCode() {
+      const url = document.getElementById('qr-url-input').value.trim();
+      if (!url) {
+        showToast('Masukkan URL publik landing page terlebih dahulu.', 'error');
+        return;
+      }
+      const box = document.getElementById('qrcode-box');
+      box.innerHTML = '';
+      qrInstance = new QRCode(box, {
+        text: url,
+        width: 200,
+        height: 200,
+        colorDark: '#0b0b0e',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+      document.getElementById('btn-download-qr').classList.remove('hidden');
+      showToast('QR Code berhasil dibuat!');
+    }
+
+    function downloadQRCode() {
+      const box = document.getElementById('qrcode-box');
+      const canvas = box.querySelector('canvas');
+      const img = box.querySelector('img');
+      const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : null);
+      if (!dataUrl) {
+        showToast('Belum ada QR Code untuk diunduh.', 'error');
+        return;
+      }
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = 'QR-Sentosa-Seafood-Membership.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Gambar QR Code diunduh!');
+    }
+
+    /* ---------------- Export / Import / Copy HTML ---------------- */
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sentosa-membership-config.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Data JSON berhasil diekspor!');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          appData = { ...DEFAULT_DATA, ...parsed };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+          renderApp();
+          openAdminModal();
+          showToast('Data JSON berhasil diimpor!');
+        } catch (err) {
+          showToast('File JSON tidak valid.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToDefault() {
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      localStorage.removeItem(STORAGE_KEY);
+      renderApp();
+      closeAdminModal();
+      showToast('Seluruh data dikembalikan ke default Desember 2026.');
+    }
+
+    function copyLatestHTML() {
+      try {
+        const serialized = JSON.stringify(appData);
+        let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const regex = /const DEFAULT_DATA = \{[\s\S]*?\n    \};/;
+        if (regex.test(html)) {
+          html = html.replace(regex, `const DEFAULT_DATA = ${serialized};`);
+        }
+        const textarea = document.createElement('textarea');
+        textarea.value = html;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('Kode HTML terbaru berhasil disalin ke clipboard!');
+      } catch (e) {
+        showToast('Gagal menyalin HTML.', 'error');
+      }
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', renderApp);
+  </script>
+</body>
+</html>
